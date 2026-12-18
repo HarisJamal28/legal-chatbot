@@ -1,0 +1,39 @@
+// ============================================================
+//  CENTRAL THEME. Edit values here and the whole site updates.
+//  Every color is also a CSS variable (--c-navy, --c-paper ...)
+//  which the SVG illustrations read too.
+// ============================================================
+$colors: (
+  "navy":          #003B26,   // main brand, engraving lines, dark sections (deep forest green)
+  "navy-deep":     #002417,   // darkest forest shadow
+  "navy-light":    #135A3E,   // rich mid-deep green
+  "paper":         #F4F8F5,   // soft mint-tinted off-white page background
+  "sand":          #DFECE3,   // pale sage-sand alternate sections
+  "tint":          #C8DFD0,   // soft sage wash inside illustrations
+  "ink":           #051F14,   // deep pine-charcoal body text
+  "muted":         #3B6350,   // muted botanical green-gray
+  "emerald":       #00482F,   // Pakistani emerald green: flag, user chat bubbles
+  "glow":          #46E0A0,   // bright emerald glow: robot eyes, online dot
+  "gold":          #C59B38,   // warm antique gold accent against greens
+  "danger":        #A8372A,   // muted brick red: delete and error states
+  "line":          rgba(0, 72, 47, 0.18),
+  "line-light":    rgba(244, 248, 245, 0.22),
+  "on-dark":       #F4F8F5,
+  "on-dark-muted": rgba(244, 248, 245, 0.72),
+);
+
+$font-display: "Instrument Serif", "Times New Roman", serif;
+$font-body: "DM Sans", "Noto Nastaliq Urdu", system-ui, sans-serif;
+$font-urdu: "Noto Nastaliq Urdu", serif;
+
+$radius: 3px;          // editorial, nearly square corners
+$container: 1200px;
+$bp-md: 900px;
+$bp-sm: 600px;
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$ease-io: cubic-bezier(0.65, 0, 0.35, 1);   // ease-in-out for all movement in the app UI (no bounce/overshoot)
+
+:root {
+  @each $name, $value in $colors { --c-#{$name}: #{$value}; }
+}
+@function c($name) { @return var(--c-#{$name}); }

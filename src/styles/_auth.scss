@@ -1,0 +1,40 @@
+@use "variables" as *;
+
+// ---------- Login / Register ----------
+.auth { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  &__aside { background: c("sand"); padding: 2.2rem clamp(2rem, 5vw, 4.5rem) 0; display: flex; flex-direction: column; gap: 2rem; overflow: hidden; }
+  &__brand { display: inline-flex; align-items: center; gap: .55rem; font: 1.55rem $font-display; color: c("navy"); svg { color: c("emerald"); }
+    &--mobile { display: none; margin-bottom: 2rem; } }
+  &__pitch { margin-block: auto; padding-top: 1rem;
+    h2 { font-size: clamp(2.4rem, 4vw, 3.4rem); max-width: 17ch; margin-bottom: 1.6rem; } }
+  &__points { display: grid; gap: .7rem; li { display: flex; align-items: center; gap: .6rem; color: c("muted"); font-size: .95rem; svg { color: c("emerald"); flex: none; } } }
+  &__art { margin-top: auto; }
+
+  &__main { position: relative; display: grid; place-items: center; padding: 5rem 1.25rem 3rem; }
+  &__back { position: absolute; top: 1.5rem; left: clamp(1.25rem, 4vw, 2.5rem); display: inline-flex; align-items: center; gap: .45rem; font-size: .92rem; color: c("muted"); transition: color .3s $ease-io, transform .3s $ease-io; &:hover { color: c("navy"); transform: translateX(-3px); } }
+  &__card { width: min(100%, 420px);
+    h1 { font-size: clamp(2.4rem, 4vw, 3.2rem); margin-bottom: .6rem; } }
+  &__sub { color: c("muted"); margin-bottom: 1.8rem; }
+  &__google { width: 100%; }
+  &__divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: c("muted"); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    &::before, &::after { content: ""; flex: 1; height: 1px; background: c("line"); } }
+  &__submit { width: 100%; margin-top: .6rem; }
+  &__switch { margin-top: 1.6rem; text-align: center; color: c("muted"); font-size: .95rem; .link { margin-left: .25rem; } }
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+    &__aside { display: none; }
+    &__brand--mobile { display: inline-flex; }
+    &__main { padding-top: 5.5rem; align-items: start; }
+  }
+}
+
+// ---------- Fields ----------
+.field { margin-bottom: 1.1rem;
+  label { display: block; margin-bottom: .4rem; font-size: .85rem; font-weight: 500; }
+  &__control { display: flex; align-items: center; gap: .65rem; padding: 0 .9rem; background: #fff; border: 1px solid c("line"); border-radius: $radius; color: c("muted"); transition: border-color .3s $ease-io, box-shadow .3s $ease-io;
+    &:focus-within { border-color: c("navy"); box-shadow: 0 0 0 3px rgba(0, 72, 47, .1); color: c("navy"); }
+    input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: .85rem 0; color: c("ink"); &::placeholder { color: rgba(59, 99, 80, .55); } } }
+  &__toggle { display: grid; place-items: center; width: 30px; height: 30px; margin-right: -.3rem; border-radius: $radius; color: c("muted"); transition: color .3s $ease-io; &:hover { color: c("navy"); } }
+  &__error { margin-top: .35rem; font-size: .82rem; color: c("danger"); animation: msgIn .3s $ease-io both; }
+  &.has-error &__control { border-color: c("danger"); } }
